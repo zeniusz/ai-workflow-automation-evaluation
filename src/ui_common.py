@@ -17,29 +17,29 @@ from .impact import ImpactAssumptions
 from .storage import Storage
 from .triage import RULES_ENGINE, Completer, TriageResult, llm_engine_label, make_openai_completer, run_triage
 
-NAVY, MINT, MINT_DARK, GREY, RED, AMBER = "#22262b", "#9cc0dc", "#2f5f8a", "#9AA8B6", "#B42318", "#B54708"
+NAVY, MINT, MINT_DARK, GREY, RED, AMBER = "#0B1F3A", "#3DDBB0", "#0B8F7A", "#9AA8B6", "#B42318", "#B54708"
 
 # Only our own class names and Streamlit's documented theme config are used; no internal DOM selectors.
 _CSS = """
 <style>
   .block-container { padding: 1.5rem 2.2rem 2rem 2.2rem; max-width: 100%; }
   /* Cards: keyed containers (documented st-key-* classes) and our own HTML cards */
-  [class*="st-key-card_"], .ops-card { background: #FFFFFF; border: 1px solid #dcdedf; border-radius: 12px;
+  [class*="st-key-card_"], .ops-card { background: #FFFFFF; border: 1px solid #D5DCE6; border-radius: 12px;
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
   .ops-card { padding: 1rem 1.1rem; min-height: 6.4rem; box-sizing: border-box; }
-  .ops-card.dark { background: #2f5f8a; border-color: #2f5f8a; }
-  .ops-card.dark .ops-card-title, .ops-card.dark .ops-card-sub { color: #e2ecf4; }
+  .ops-card.dark { background: #0B8F7A; border-color: #0B8F7A; }
+  .ops-card.dark .ops-card-title, .ops-card.dark .ops-card-sub { color: #D9F2EC; }
   .ops-card.dark .ops-kpi { color: #FFFFFF; }
   .ops-card-title { font-size: 0.85rem; font-weight: 600; color: #475467; margin: 0 0 0.35rem 0; }
-  .ops-kpi { font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; color: #22262b; margin: 0; }
+  .ops-kpi { font-size: clamp(1.4rem, 1.9vw, 2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; color: #0B1F3A; margin: 0; }
   .ops-kpi, [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
-  .ops-mail { background: #FFFFFF; border: 1px solid #dcdedf; border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 0.6rem; }
-  .ops-mail-head { display: flex; align-items: center; gap: 0.6rem; color: #22262b; font-size: 1rem; }
+  .ops-mail { background: #FFFFFF; border: 1px solid #D5DCE6; border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 0.6rem; }
+  .ops-mail-head { display: flex; align-items: center; gap: 0.6rem; color: #0B1F3A; font-size: 1rem; }
   .ops-mail-meta { color: #667085; font-size: 0.8rem; margin: 0.2rem 0 0.6rem 0; }
   .ops-mail-body { color: #1D2939; font-size: 0.92rem; line-height: 1.5; margin: 0; }
-  .ops-attn { background: #FFFFFF; border: 1px solid #dcdedf; border-left: 4px solid #E8A33D; border-radius: 10px;
+  .ops-attn { background: #FFFFFF; border: 1px solid #D5DCE6; border-left: 4px solid #E8A33D; border-radius: 10px;
               padding: 0.8rem 1.1rem; margin: 0 0 1rem 0; }
-  .ops-attn b { display: block; color: #22262b; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .ops-attn b { display: block; color: #0B1F3A; font-size: 0.95rem; margin-bottom: 0.3rem; }
   .ops-attn p { color: #344054; font-size: 0.88rem; line-height: 1.45; margin: 0.15rem 0; }
   .ops-kpi.muted { color: #98A2B3; font-size: 1.5rem; line-height: 2.4rem; }
   .ops-card-sub { font-size: 0.8rem; color: #475467; margin: 0.45rem 0 0 0; }
@@ -48,50 +48,50 @@ _CSS = """
   .ops-chip.good { background: #E3F5EE; color: #0B5E4A; }
   .ops-chip.warn { background: #FFF1D6; color: #8A5A00; }
   .ops-chip.bad { background: #FDE8E6; color: #9B2C1F; }
-  .ops-chip.neutral { background: #efefed; color: #475467; }
+  .ops-chip.neutral { background: #EEF1F5; color: #475467; }
   .ops-step-num { display: inline-block; width: 1.5rem; height: 1.5rem; line-height: 1.5rem; text-align: center;
-                  border-radius: 50%; background: #22262b; color: #fff; font-size: 0.8rem; font-weight: 600; margin-right: 0.5rem; }
+                  border-radius: 50%; background: #0B1F3A; color: #fff; font-size: 0.8rem; font-weight: 600; margin-right: 0.5rem; }
   .ops-lead { font-size: 1.05rem; color: #344054; margin: 0 0 0.5rem 0; max-width: 46rem; }
   .ops-headline { padding: 0.25rem 0 0.75rem 0; }
   .ops-headline .label { font-size: 0.9rem; color: #475467; margin: 0; }
   .ops-headline .value { font-size: 2.8rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; margin: 0.1rem 0; }
-  .ops-headline .value.pos { color: #28527a; }
+  .ops-headline .value.pos { color: #0B7D63; }
   .ops-headline .value.neg { color: #B42318; }
-  .ops-headline .value.zero { color: #22262b; }
+  .ops-headline .value.zero { color: #0B1F3A; }
   .ops-headline .sub { font-size: 0.85rem; color: #475467; margin: 0; }
-  .ops-section { font-size: 1rem; font-weight: 600; color: #22262b; margin: 0.25rem 0 0.5rem 0; }
-  .ops-hero { background: linear-gradient(135deg, #22262b 0%, #343a41 60%, #28527a 130%); color: #FFFFFF; border-radius: 14px;
+  .ops-section { font-size: 1rem; font-weight: 600; color: #0B1F3A; margin: 0.25rem 0 0.5rem 0; }
+  .ops-hero { background: linear-gradient(135deg, #0B1F3A 0%, #12305A 60%, #0B6B58 130%); color: #FFFFFF; border-radius: 14px;
               padding: 1.2rem 1.4rem; min-height: 6.4rem; display: flex; justify-content: space-between; align-items: center;
               gap: 1rem; box-sizing: border-box; }
   .ops-hero p { margin: 0; }
-  .ops-hero .t { font-size: 0.85rem; font-weight: 600; color: #c4c7cb; }
+  .ops-hero .t { font-size: 0.85rem; font-weight: 600; color: #B7C7DB; }
   .ops-hero .v { font-size: 2.4rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin: 0.15rem 0; }
-  .ops-hero .s { font-size: 0.8rem; color: #c4c7cb; }
+  .ops-hero .s { font-size: 0.8rem; color: #B7C7DB; }
   .ops-ring { position: relative; flex: 0 0 5.5rem; width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center; }
-  .ops-ring::before { content: ""; position: absolute; inset: 0.55rem; border-radius: 50%; background: #343a41; }
+  .ops-ring::before { content: ""; position: absolute; inset: 0.55rem; border-radius: 50%; background: #12305A; }
   .ops-ring span { position: relative; font-size: 0.8rem; font-weight: 600; color: #FFFFFF; }
-  .ops-user { color: #e9eaeb; font-size: 0.85rem; line-height: 1.3; margin: 0.2rem 0 0.5rem 0; }
-  .ops-user small { color: #aab0b6; }
-  .ops-signin-left { background: linear-gradient(160deg, #22262b 0%, #343a41 65%, #28527a 140%); color: #FFFFFF; border-radius: 16px;
+  .ops-user { color: #E6EDF5; font-size: 0.85rem; line-height: 1.3; margin: 0.2rem 0 0.5rem 0; }
+  .ops-user small { color: #9FB3C8; }
+  .ops-signin-left { background: linear-gradient(160deg, #0B1F3A 0%, #12305A 65%, #0B6B58 140%); color: #FFFFFF; border-radius: 16px;
                      padding: 2.2rem; min-height: 30rem; box-sizing: border-box; }
   .ops-signin-left h2 { color: #FFFFFF; font-size: 1.9rem; line-height: 1.2; margin: 1.2rem 0 0.6rem 0; }
-  .ops-signin-left p { color: #d0d3d7; margin: 0 0 1.2rem 0; }
+  .ops-signin-left p { color: #C9D6E5; margin: 0 0 1.2rem 0; }
   .ops-signin-left ul { list-style: none; padding: 0; margin: 0; }
-  .ops-signin-left li { color: #e9eaeb; margin: 0.55rem 0; padding-left: 1.4rem; position: relative; font-size: 0.95rem; }
+  .ops-signin-left li { color: #E6EDF5; margin: 0.55rem 0; padding-left: 1.4rem; position: relative; font-size: 0.95rem; }
   .ops-signin-left li::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 0.55rem; height: 0.55rem;
-                                border-radius: 50%; background: #9cc0dc; }
-  .ops-title h1 { color: #22262b; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
-  .ops-rule { border-bottom: 1px solid #dcdedf; margin: 0.2rem 0 1.2rem 0; }
+                                border-radius: 50%; background: #3DDBB0; }
+  .ops-title h1 { color: #0B1F3A; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
+  .ops-rule { border-bottom: 1px solid #D5DCE6; margin: 0.2rem 0 1.2rem 0; }
   .ops-kpi { overflow-wrap: anywhere; }
   .ops-banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-                padding: 0 0 1rem 0; margin: 0 0 1.2rem 0; border-bottom: 1px solid #dcdedf; }
-  .ops-banner h1 { color: #22262b; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
+                padding: 0 0 1rem 0; margin: 0 0 1.2rem 0; border-bottom: 1px solid #D5DCE6; }
+  .ops-banner h1 { color: #0B1F3A; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
   .ops-banner p { color: #475467; font-size: 0.9rem; margin: 0.15rem 0 0 0; }
   .ops-avatar { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #344054; }
   .ops-avatar b { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
-                  background: #2f5f8a; color: #fff; font-size: 0.8rem; }
+                  background: #0B8F7A; color: #fff; font-size: 0.8rem; }
   .ops-pill { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
-              color: #e9eaeb; font-size: 0.75rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
+              color: #E6EDF5; font-size: 0.75rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
 </style>
 """
 
@@ -306,7 +306,7 @@ def kpi_cards(items: list[tuple], per_row: int = 4) -> None:
 
 
 def hero_card(title: str, value: str, sub: str, fraction: Optional[float]) -> None:
-    ring = (f"conic-gradient(#9cc0dc {fraction * 360:.0f}deg, rgba(255,255,255,0.18) 0)" if fraction is not None
+    ring = (f"conic-gradient(#3DDBB0 {fraction * 360:.0f}deg, rgba(255,255,255,0.18) 0)" if fraction is not None
             else "rgba(255,255,255,0.18)")
     ring_text = f"{fraction * 100:.0f}%" if fraction is not None else "-"
     st.html(f'<div class="ops-hero"><div><p class="t">{escape(title)}</p><p class="v">{escape(value)}</p>'

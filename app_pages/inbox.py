@@ -167,7 +167,7 @@ with list_col, ui.card("queue"):
         st.info("Nothing here.")
     else:
         STATUS_BG = {"Not processed": "", "Ready for review": "#FFF1D6", "Approved": "#E3F5EE", "Corrected": "#E1ECFF"}
-        PRIORITY_FG = {"Urgent": "#B42318", "High": "#B54708", "Normal": "#475467", "Low": "#28527a"}
+        PRIORITY_FG = {"Urgent": "#B42318", "High": "#B54708", "Normal": "#475467", "Low": "#0B7D63"}
 
         def paint(frame):
             css = pd.DataFrame("", index=frame.index, columns=frame.columns)
@@ -207,7 +207,7 @@ with detail_col, ui.card("detail"):
     chips.badge(res.category, color="blue")
     with chips:
         ui.priority_badge(res.priority)
-    chips.badge(res.team, color="gray")
+    chips.badge(res.team, color="violet")
     if res.needs_review:
         st.warning(res.review_reason, icon=":material/flag:", title="Needs human review")
 

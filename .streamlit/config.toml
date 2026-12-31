@@ -1,18 +1,18 @@
 [theme]
 base = "light"
-primaryColor = "#2f5f8a"
-backgroundColor = "#f5f5f3"
-secondaryBackgroundColor = "#ececea"
-textColor = "#22262b"
+primaryColor = "#0B8F7A"
+backgroundColor = "#EDF0F5"
+secondaryBackgroundColor = "#E1E7EF"
+textColor = "#0B1F3A"
 font = "sans-serif"
 baseRadius = "8px"
 showWidgetBorder = true
 
 [theme.sidebar]
-backgroundColor = "#22262b"
-secondaryBackgroundColor = "#343a41"
-textColor = "#e9eaeb"
-primaryColor = "#9cc0dc"
+backgroundColor = "#0B1F3A"
+secondaryBackgroundColor = "#17345C"
+textColor = "#E6EDF5"
+primaryColor = "#3DDBB0"
 
 [server]
 maxUploadSize = 1

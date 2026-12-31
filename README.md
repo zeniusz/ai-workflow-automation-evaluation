@@ -139,4 +139,4 @@ Requests, results, reviews and messages are stored in a local SQLite file, inclu
 ## Design polish
 
 - Removed decorative arrows and icons, and helper lines that repeated what the screen already shows.
-- Category chart uses one blue ramp.
+- Category chart uses one teal ramp.
