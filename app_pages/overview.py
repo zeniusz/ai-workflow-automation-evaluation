@@ -89,7 +89,7 @@ with right:
         else:
             counts, source = pd.concat([sample, holdout])["expected_category"].value_counts(), "Sample dataset (not processed)"
         frame = counts.reindex(CATEGORIES, fill_value=0).rename_axis("Category").reset_index(name="Requests")
-        fig = px.pie(frame[frame["Requests"] > 0], names="Category", values="Requests", hole=0.62, color="Category",
+        fig = px.pie(frame[frame["Requests"] > 0], names="Category", values="Requests", hole=0.45, color="Category",
                      color_discrete_map=dict(zip(CATEGORIES, [ui.NAVY, "#0B5F58", ui.MINT_DARK, "#5FB8A8", "#C4E3DD"])))
         fig.update_traces(textinfo="value", sort=False)
         fig.update_layout(height=340, margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=-0.1, yanchor="top"),

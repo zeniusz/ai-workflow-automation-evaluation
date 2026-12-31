@@ -375,7 +375,7 @@ def notifications() -> list[str]:
 def sidebar_user() -> None:
     user = st.session_state["user"]
     with st.sidebar:
-        st.markdown(f'<p class="ops-user"><b>{escape(user["name"])}</b><br><small>{escape(user["role"])}</small></p>',
+        st.markdown(f'<p class="ops-user"><b>{escape(user["name"])}</b></p>',
                     unsafe_allow_html=True)
         if st.button("Sign out", icon=":material/logout:", key="signout"):
             del st.session_state["user"]

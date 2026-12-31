@@ -118,7 +118,7 @@ with st.container(horizontal=True):
         new_request_dialog()
     if st.button("Upload CSV", icon=":material/upload:"):
         upload_dialog()
-    if results and not pending and st.button("Next: Replay lab", type="primary", icon=":material/arrow_forward:", key="next_replay"):
+    if results and not pending and st.button("Next: Replay lab", type="primary", key="next_replay"):
         st.switch_page("app_pages/replay.py")
     if st.button("Process all", type="primary", icon=":material/play_arrow:", key="process_all",
                  disabled=not pending):
