@@ -60,7 +60,7 @@ else:
         chips.badge(res.category, color="blue")
         with chips:
             ui.priority_badge(res.priority)
-        chips.badge(res.team, color="violet")
+        chips.badge(res.team, color="gray")
         if res.missing_information:
             st.caption("Missing: " + ", ".join(res.missing_information))
 
