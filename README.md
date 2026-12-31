@@ -135,3 +135,7 @@ Requests, results, reviews and messages are stored in a local SQLite file, inclu
 - Ask the requester for missing details before routing.
 - Send messages through an approved channel, after a person confirms.
 - Track the correction rate and unflagged errors over time.
+
+## Design polish
+
+- Category chart uses one teal ramp.
