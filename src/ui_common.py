@@ -64,6 +64,10 @@ _CSS = """
   .ops-user small { color: #9FB3C8; }
   .ops-title h1 { color: #0B1F3A; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
   @media (max-width: 760px) { .block-container { padding: 4rem 1rem 2rem; } }
+  @media (max-width: 640px) {
+    [class*="st-key-tiles_"] [data-testid="stHorizontalBlock"] { flex-flow: row wrap; gap: 0.75rem; }
+    [class*="st-key-tiles_"] [data-testid="stColumn"] { min-width: calc(50% - 0.5rem); width: calc(50% - 0.5rem); flex: 1 1 calc(50% - 0.5rem); }
+  }
   .st-key-card_signin { margin-top: 4rem; }
   .st-key-card_signin h1 { font-size: 1.6rem; padding: 0.25rem 0; }
   .ops-rule { border-bottom: 1px solid #D5DCE6; margin: 0.2rem 0 1.2rem 0; }
@@ -279,12 +283,13 @@ def attention(title: str, items: list[str]) -> None:
 
 
 def kpi_cards(items: list[tuple], per_row: int = 4) -> None:
-    """items: (title, value, sub[, chip, tone]). Rows wrap; columns stack on narrow screens."""
-    for start in range(0, len(items), per_row):
-        row = items[start:start + per_row]
-        for col, item in zip(st.columns(per_row, gap="small"), row):
-            with col:
-                kpi_card(*item)
+    """items: (title, value, sub[, chip, tone]). Rows wrap; two per row on phones."""
+    with st.container(key="tiles_" + "".join(c for c in items[0][0].lower() if c.isalnum())):
+        for start in range(0, len(items), per_row):
+            row = items[start:start + per_row]
+            for col, item in zip(st.columns(per_row, gap="small"), row):
+                with col:
+                    kpi_card(*item)
 
 
 ROLES = ["Operations reviewer", "Operations lead", "AI analyst"]

@@ -20,7 +20,7 @@ waiting = [rid for rid, st_ in status.items() if st_ == "Ready for review" and r
 waiting.sort(key=lambda rid: (not results[rid].needs_review, list(by_id).index(rid)))
 done = sum(1 for v in status.values() if v in ("Approved", "Corrected"))
 
-c1, c2 = st.columns([1, 3])
+c1, c2 = st.container(key="tiles_review").columns([1, 3])
 c1.metric("Waiting for you", len(waiting))
 c2.metric("Reviewed", done)
 
