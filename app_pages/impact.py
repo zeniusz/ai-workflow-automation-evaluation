@@ -11,7 +11,6 @@ current: ImpactAssumptions = st.session_state["assumptions"]
 form, out = st.columns([2, 3], gap="large")
 
 with form, ui.card("assumptions"):
-    ui.section_label("Assumptions")
     st.markdown("**Workload**")
     requests = st.number_input("Requests per week", min_value=0, max_value=100_000, value=int(current.requests_per_week),
                                step=10)
@@ -34,12 +33,10 @@ st.session_state["assumptions"] = assumptions  # shared with the Overview page
 r = calculate_impact(assumptions)
 
 with out, ui.card("results"):
-    ui.section_label("Estimated result per week")
     tone = "pos" if r.net_benefit > 0 else "neg" if r.net_benefit < 0 else "zero"
     verdict = ("Net benefit" if r.net_benefit > 0 else "Net cost" if r.net_benefit < 0 else "Break-even")
-    st.html(f'<div class="ops-headline"><p class="label">Estimated net benefit per week</p>'
-            f'<p class="value {tone}">{ui.fmt_money(r.net_benefit)}</p>'
-            f'<p class="sub">{verdict}</p></div>')
+    st.html(f'<div class="ops-headline"><p class="label">Estimated {verdict.lower()} per week</p>'
+            f'<p class="value {tone}">{ui.fmt_money(r.net_benefit)}</p></div>')
     if requests == 0:
         st.info("Requests per week is zero, so every figure is zero. Enter a weekly volume to see an estimate.")
     if r.hours_saved < 0:
@@ -48,12 +45,12 @@ with out, ui.card("results"):
 
     change = "n/a" if r.percent_reduction is None else f"{-r.percent_reduction * 100:+.1f}%".replace("-", "−")
     ui.kpi_cards([
-        ("Baseline handling per week", ui.fmt_hours(r.baseline_hours)),
-        ("AI-assisted handling per week", ui.fmt_hours(r.assisted_hours)),
-        ("Hours saved per week", ui.fmt_hours(r.hours_saved)),
+        ("Baseline handling", ui.fmt_hours(r.baseline_hours)),
+        ("AI-assisted handling", ui.fmt_hours(r.assisted_hours)),
+        ("Hours saved", ui.fmt_hours(r.hours_saved)),
         ("Change in handling time", change),
-        ("Labour capacity value per week", ui.fmt_money(r.capacity_value)),
-        ("AI operating cost per week", ui.fmt_money(r.ai_cost)),
+        ("Labour capacity value", ui.fmt_money(r.capacity_value)),
+        ("AI operating cost", ui.fmt_money(r.ai_cost)),
     ], per_row=2)
 
     frame = pd.DataFrame({"Process": ["Manual", "AI-assisted"], "Hours": [r.baseline_hours, r.assisted_hours]})

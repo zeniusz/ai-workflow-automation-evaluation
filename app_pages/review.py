@@ -57,10 +57,10 @@ else:
             st.warning(res.review_reason, icon=":material/flag:", title="Why this needs your attention")
         st.markdown("**Proposed by the workflow**")
         chips = st.container(horizontal=True)
-        chips.badge(res.category, color="blue")
+        chips.badge(res.category, color="gray")
         with chips:
             ui.priority_badge(res.priority)
-        chips.badge(res.team, color="violet")
+        chips.badge(res.team, color="gray")
         if res.missing_information:
             st.caption("Missing: " + ", ".join(res.missing_information))
 

@@ -150,5 +150,5 @@ with ui.card("case_detail"):
         st.plotly_chart(fig, width="stretch")
 
 
-if st.button("Next: estimate the impact", type="primary", key="next_impact"):
+if st.button("Estimate the impact", key="next_impact"):
     st.switch_page("app_pages/impact.py")

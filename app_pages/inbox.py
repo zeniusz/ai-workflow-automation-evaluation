@@ -91,39 +91,20 @@ def upload_dialog() -> None:
         st.rerun()
 
 
-@st.dialog("Welcome")
-def intro_dialog() -> None:
-    st.markdown(
-        "**OpsFlow Lab** tests an AI workflow on a fictional clinic's internal requests.\n\n"
-        "1. **Request inbox**: process requests, then approve or correct each result.\n"
-        "2. **Replay lab**: run labelled test cases and see where it goes wrong.\n"
-        "3. **Impact report**: estimate hours and cost saved.\n\n"
-        "Nothing is sent anywhere without your action.")
-    if st.button("Got it", type="primary"):
-        storage.mark_onboarded(st.session_state["user"]["email"])
-        st.session_state["user"]["onboarded"] = True
-        st.rerun()
-
-
-if not st.session_state["user"].get("onboarded", True):
-    intro_dialog()
-
 # ---------------------------------------------------------------- header + toolbar
 ui.page_header("Request inbox", "", engine)
 queue, results, status = st.session_state.queue, st.session_state.results, st.session_state.status
 pending = [i for i in queue if i["request_id"] not in results]
 
 with st.container(horizontal=True):
+    if pending and st.button(f"Process all ({len(pending)})", type="primary", icon=":material/play_arrow:",
+                             key="process_all"):
+        process(pending)
+        st.rerun()
     if st.button("New request", icon=":material/add:"):
         new_request_dialog()
     if st.button("Upload CSV", icon=":material/upload:"):
         upload_dialog()
-    if results and not pending and st.button("Next: Replay lab", type="primary", key="next_replay"):
-        st.switch_page("app_pages/replay.py")
-    if st.button("Process all", type="primary", icon=":material/play_arrow:", key="process_all",
-                 disabled=not pending):
-        process(pending)
-        st.rerun()
 if st.session_state.flash:
     st.toast(st.session_state.flash, icon=":material/check:")
     st.session_state.flash = None
@@ -166,12 +147,12 @@ with list_col, ui.card("queue"):
     if table.empty:
         st.info("Nothing here.")
     else:
-        STATUS_BG = {"Not processed": "", "Ready for review": "#FFF1D6", "Approved": "#E3F5EE", "Corrected": "#E1ECFF"}
+        STATUS_FG = {"Not processed": "#667085", "Ready for review": "#8A5A00", "Approved": "#0B7D63", "Corrected": "#1D4F91"}
         PRIORITY_FG = {"Urgent": "#B42318", "High": "#B54708", "Normal": "#475467", "Low": "#0B7D63"}
 
         def paint(frame):
             css = pd.DataFrame("", index=frame.index, columns=frame.columns)
-            css["Status"] = frame["Status"].map(lambda v: f"background-color:{STATUS_BG.get(v, '')};" + ("color:#667085" if v == "Not processed" else "font-weight:600"))
+            css["Status"] = frame["Status"].map(lambda v: f"color:{STATUS_FG.get(v, '')};font-weight:600")
             css["Priority"] = frame["Priority"].map(lambda v: f"color:{PRIORITY_FG.get(v, '')};font-weight:600")
             return css
 
@@ -204,16 +185,15 @@ with detail_col, ui.card("detail"):
         st.stop()
 
     chips = st.container(horizontal=True)
-    chips.badge(res.category, color="blue")
+    chips.badge(res.category, color="gray")
     with chips:
         ui.priority_badge(res.priority)
-    chips.badge(res.team, color="violet")
+    chips.badge(res.team, color="gray")
     if res.needs_review:
         st.warning(res.review_reason, icon=":material/flag:", title="Needs human review")
 
     tab_details, tab_reply, tab_ai, tab_raw = st.tabs(["Details", "Reply draft", "AI check", "Data"])
     with tab_details:
-        st.write(res.summary)
         info = res.extracted.model_dump()
         labels = {"location": "Location", "item": "Item", "asset_tag": "Asset tag", "quantity": "Quantity",
                   "contact": "Contact"}
@@ -252,5 +232,3 @@ with detail_col, ui.card("detail"):
         if st.button("Review this request", type="primary", icon=":material/fact_check:", key=f"to_review_{rid}"):
             st.session_state.review_id = rid
             st.switch_page("app_pages/review.py")
-    else:
-        st.badge(row_status(rid), color=STATUS_COLOR[row_status(rid)])

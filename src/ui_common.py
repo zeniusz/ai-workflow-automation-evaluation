@@ -22,7 +22,7 @@ NAVY, MINT, MINT_DARK, GREY, RED, AMBER = "#0B1F3A", "#3DDBB0", "#0B8F7A", "#9AA
 # Only our own class names and Streamlit's documented theme config are used; no internal DOM selectors.
 _CSS = """
 <style>
-  .block-container { padding: 1.5rem 2.2rem 2rem 2.2rem; max-width: 100%; }
+  .block-container { padding: 1.5rem 2.2rem 2rem 2.2rem; max-width: 1480px; }
   /* Cards: keyed containers (documented st-key-* classes) and our own HTML cards */
   [class*="st-key-card_"], .ops-card { background: #FFFFFF; border: 1px solid #D5DCE6; border-radius: 12px;
       box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
@@ -37,13 +37,13 @@ _CSS = """
   .ops-mail-head { display: flex; align-items: center; gap: 0.6rem; color: #0B1F3A; font-size: 1rem; }
   .ops-mail-meta { color: #667085; font-size: 0.8rem; margin: 0.2rem 0 0.6rem 0; }
   .ops-mail-body { color: #1D2939; font-size: 0.92rem; line-height: 1.5; margin: 0; }
-  .ops-attn { background: #FFFFFF; border: 1px solid #D5DCE6; border-left: 4px solid #E8A33D; border-radius: 10px;
+  .ops-attn { background: #FFFFFF; border: 1px solid #D5DCE6; border-radius: 10px;
               padding: 0.8rem 1.1rem; margin: 0 0 1rem 0; }
   .ops-attn b { display: block; color: #0B1F3A; font-size: 0.95rem; margin-bottom: 0.3rem; }
   .ops-attn p { color: #344054; font-size: 0.88rem; line-height: 1.45; margin: 0.15rem 0; }
   .ops-kpi.muted { color: #98A2B3; font-size: 1.5rem; line-height: 2.4rem; }
   .ops-card-sub { font-size: 0.8rem; color: #475467; margin: 0.45rem 0 0 0; }
-  .ops-chip { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 6px;
+  .ops-chip { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 6px;
               margin-right: 0.4rem; }
   .ops-chip.good { background: #E3F5EE; color: #0B5E4A; }
   .ops-chip.warn { background: #FFF1D6; color: #8A5A00; }
@@ -60,36 +60,18 @@ _CSS = """
   .ops-headline .value.zero { color: #0B1F3A; }
   .ops-headline .sub { font-size: 0.85rem; color: #475467; margin: 0; }
   .ops-section { font-size: 1rem; font-weight: 600; color: #0B1F3A; margin: 0.25rem 0 0.5rem 0; }
-  .ops-hero { background: linear-gradient(135deg, #0B1F3A 0%, #12305A 60%, #0B6B58 130%); color: #FFFFFF; border-radius: 14px;
-              padding: 1.2rem 1.4rem; min-height: 6.4rem; display: flex; justify-content: space-between; align-items: center;
-              gap: 1rem; box-sizing: border-box; }
-  .ops-hero p { margin: 0; }
-  .ops-hero .t { font-size: 0.85rem; font-weight: 600; color: #B7C7DB; }
-  .ops-hero .v { font-size: 2.4rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin: 0.15rem 0; }
-  .ops-hero .s { font-size: 0.8rem; color: #B7C7DB; }
-  .ops-ring { position: relative; flex: 0 0 5.5rem; width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center; }
-  .ops-ring::before { content: ""; position: absolute; inset: 0.55rem; border-radius: 50%; background: #12305A; }
-  .ops-ring span { position: relative; font-size: 0.8rem; font-weight: 600; color: #FFFFFF; }
   .ops-user { color: #E6EDF5; font-size: 0.85rem; line-height: 1.3; margin: 0.2rem 0 0.5rem 0; }
   .ops-user small { color: #9FB3C8; }
-  .ops-signin-left { background: linear-gradient(160deg, #0B1F3A 0%, #12305A 65%, #0B6B58 140%); color: #FFFFFF; border-radius: 16px;
-                     padding: 2.2rem; min-height: 30rem; box-sizing: border-box; }
-  .ops-signin-left h2 { color: #FFFFFF; font-size: 1.9rem; line-height: 1.2; margin: 1.2rem 0 0.6rem 0; }
-  .ops-signin-left p { color: #C9D6E5; margin: 0 0 1.2rem 0; }
-  .ops-signin-left ul { list-style: none; padding: 0; margin: 0; }
-  .ops-signin-left li { color: #E6EDF5; margin: 0.55rem 0; padding-left: 1.4rem; position: relative; font-size: 0.95rem; }
-  .ops-signin-left li::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 0.55rem; height: 0.55rem;
-                                border-radius: 50%; background: #3DDBB0; }
   .ops-title h1 { color: #0B1F3A; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
+  @media (max-width: 760px) { .block-container { padding: 4rem 1rem 2rem; } }
+  .st-key-card_signin { margin-top: 4rem; }
+  .st-key-card_signin h1 { font-size: 1.6rem; padding: 0.25rem 0; }
   .ops-rule { border-bottom: 1px solid #D5DCE6; margin: 0.2rem 0 1.2rem 0; }
   .ops-kpi { overflow-wrap: anywhere; }
   .ops-banner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
                 padding: 0 0 1rem 0; margin: 0 0 1.2rem 0; border-bottom: 1px solid #D5DCE6; }
   .ops-banner h1 { color: #0B1F3A; font-size: 1.6rem; font-weight: 650; margin: 0; padding: 0; letter-spacing: -0.01em; }
   .ops-banner p { color: #475467; font-size: 0.9rem; margin: 0.15rem 0 0 0; }
-  .ops-avatar { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #344054; }
-  .ops-avatar b { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
-                  background: #0B8F7A; color: #fff; font-size: 0.8rem; }
   .ops-pill { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
               color: #E6EDF5; font-size: 0.75rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
 </style>
@@ -305,14 +287,6 @@ def kpi_cards(items: list[tuple], per_row: int = 4) -> None:
                 kpi_card(*item)
 
 
-def hero_card(title: str, value: str, sub: str, fraction: Optional[float]) -> None:
-    ring = (f"conic-gradient(#3DDBB0 {fraction * 360:.0f}deg, rgba(255,255,255,0.18) 0)" if fraction is not None
-            else "rgba(255,255,255,0.18)")
-    ring_text = f"{fraction * 100:.0f}%" if fraction is not None else "-"
-    st.html(f'<div class="ops-hero"><div><p class="t">{escape(title)}</p><p class="v">{escape(value)}</p>'
-            f'<p class="s">{escape(sub)}</p></div><div class="ops-ring" style="background:{ring}"><span>{ring_text}</span></div></div>')
-
-
 ROLES = ["Operations reviewer", "Operations lead", "AI analyst"]
 MAX_FAILED_SIGNINS = 5
 
@@ -322,10 +296,8 @@ def signin_page() -> None:
     storage = get_storage()
     _, mid, _ = st.columns([1, 1.3, 1])
     with mid:
-        st.html('<div class="ops-signin-left" style="min-height:0;padding:1.4rem 1.6rem;margin-top:3rem">'
-                '<h2 style="margin:0">OpsFlow Lab</h2><p style="margin:0.3rem 0 0 0">From manual work to verified AI.</p></div>')
         with st.container(border=True, key="card_signin"):
-            st.subheader("Sign in")
+            st.title("OpsFlow Lab", anchor=False)
             with st.form("signin", border=False):
                 email = st.text_input("Email", value=config.DEMO_EMAIL)
                 password = st.text_input("Password", type="password", value=config.DEMO_PASSWORD)
@@ -383,10 +355,8 @@ def sidebar_user() -> None:
 
 
 def page_header(title: str, lead: str, engine: "Engine") -> None:
-    """Top bar: page title on the left, notifications and the signed-in user on the right."""
-    user = st.session_state.get("user", {"name": "?"})
-    initials = "".join(w[0] for w in user["name"].split()[:2]).upper()
-    left, bell, who = st.columns([5, 2, 2], vertical_alignment="center")
+    """Top bar: page title on the left, notifications on the right."""
+    left, bell = st.columns([5, 2], vertical_alignment="center")
     left.html(f'<div class="ops-title"><h1>{escape(title)}</h1></div>')
     items = notifications()
     with bell.popover(f"Notifications ({len(items)})" if items else "Notifications", icon=":material/notifications:",
@@ -396,7 +366,6 @@ def page_header(title: str, lead: str, engine: "Engine") -> None:
                 st.markdown(f"- {text}")
         else:
             st.write("Nothing needs your attention.")
-    who.html(f'<div class="ops-avatar"><b>{escape(initials)}</b>{escape(user["name"])}</div>')
     st.html('<div class="ops-rule"></div>')
 
 
